@@ -1,0 +1,36 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# Flow: Search Note
+# App:  com.arunrk.newnotes
+# Description:
+#   Launches the app with existing state, opens the search bar, types a
+#   search query, and asserts the matching note appears in results.
+#
+# NOTE: This flow currently FAILS at the assertVisible "No results found" step.
+#   The test data "Meeting Notes" does not exist in the app.
+#   Fix options:
+#     1. Run a "create Meeting Notes" flow before this one to seed the data
+#     2. Change the search query to match an existing note (e.g. "Arun")
+#     3. Remove the "No results found" assertion — it was added incorrectly
+#
+# Depends on:  A note containing "Meeting" must exist in the app
+# ──────────────────────────────────────────────────────────────────────────────
+
+appId: com.arunrk.newnotes
+
+---
+
+# Step 1 — Launch app keeping existing state
+- launchApp:
+    clearState: false
+
+# Step 2 — Tap the Search bar / icon
+- tapOn:
+    text: "Search"
+
+# Step 3 — Type the search query
+- inputText: "Meeting"
+
+# Step 4 — Assert the matching note appears in search results
+#           ⚠ This step fails — "Meeting Notes" does not exist yet
+#           Fix: seed test data or change query to an existing note title
+- assertVisible: "Meeting Notes"

@@ -1,0 +1,44 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# Flow: Launch App & Create Note
+# App:  com.arunrk.newnotes
+# Description:
+#   Launches the NewNotes app fresh (clearState), verifies the home screen,
+#   creates a new note with a title and description, saves it, and
+#   asserts the note is visible in the list.
+# ──────────────────────────────────────────────────────────────────────────────
+
+appId: com.arunrk.newnotes
+
+---
+
+# Step 1 — Launch the app with a clean state (clears all data/cache)
+- launchApp:
+    clearState: true
+
+# Step 2 — Verify home screen loaded successfully
+- assertVisible: "My Notes"
+
+# Step 3 — Tap the Add Note button to open the note creation screen
+- tapOn:
+    text: "Add Note"
+
+# Step 4 — Tap on the Title input field
+- tapOn:
+    text: "Title"
+
+# Step 5 — Type the note title
+- inputText: "Arun"
+
+# Step 6 — Tap on the Description input field
+- tapOn:
+    text: "Description"
+
+# Step 7 — Type the note description
+- inputText: "New Description"
+
+# Step 8 — Tap Save to persist the note
+- tapOn:
+    text: "Save"
+
+# Step 9 — Assert the note appears in the list on the home screen
+- assertVisible: "Arun"

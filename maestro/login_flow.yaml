@@ -1,0 +1,46 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# Flow: Login Flow
+# App:  com.arunrk.newnotes
+# Description:
+#   Launches the app with a clean state, navigates to the login screen,
+#   enters email and password, taps Sign In, and asserts the welcome screen
+#   is displayed after a successful login.
+#
+# NOTE: This flow currently FAILS at the "Sign In" tap step.
+#   Possible causes:
+#     - The Sign In button may be obscured or not yet rendered
+#     - App may require a network delay before enabling the button
+#     - The textRegex "Sign In" may not match the actual button label exactly
+#   Fix: Add a waitForAnimationToEnd before tapping Sign In, or check the
+#        actual button accessibility label using `maestro studio`.
+# ──────────────────────────────────────────────────────────────────────────────
+
+appId: com.arunrk.newnotes
+
+---
+
+# Step 1 — Launch fresh with no prior session
+- launchApp:
+    clearState: true
+
+# Step 2 — Tap the Login button on the landing / onboarding screen
+- tapOn:
+    text: "Login"
+
+# Step 3 — Type the email address into the focused email field
+- inputText: "user@example.com"
+
+# Step 4 — Tap the Password field to focus it
+- tapOn:
+    text: "Password"
+
+# Step 5 — Type the password
+- inputText: "secret123"
+
+# Step 6 — Tap Sign In to submit the login form
+#           ⚠ This step fails in current test run — see NOTE above
+- tapOn:
+    text: "Sign In"
+
+# Step 7 — Assert the post-login welcome screen is visible
+- assertVisible: "Welcome Back"

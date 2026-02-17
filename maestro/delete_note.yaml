@@ -1,0 +1,38 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# Flow: Delete Note
+# App:  com.arunrk.newnotes
+# Description:
+#   Launches the app preserving existing state (note "Arun" must already exist,
+#   created by the launch_and_create_note flow). Long-presses the note to
+#   trigger the context menu, taps Delete, confirms the deletion dialog,
+#   and asserts the note is no longer visible.
+#
+# Depends on:  launch_and_create_note.yaml  (note "Arun" must exist)
+# ──────────────────────────────────────────────────────────────────────────────
+
+appId: com.arunrk.newnotes
+
+---
+
+# Step 1 — Launch app keeping existing app state (note must already exist)
+- launchApp:
+    clearState: false
+
+# Step 2 — Confirm the note we want to delete is present
+- assertVisible: "Arun"
+
+# Step 3 — Long press the note to open the context menu (Delete option)
+- tapOn:
+    text: "Arun"
+    longPressTimeout: 2000
+
+# Step 4 — Tap the Delete option in the context menu
+- tapOn:
+    text: "Delete"
+
+# Step 5 — Confirm the deletion in the confirmation dialog
+- tapOn:
+    text: "Confirm"
+
+# Step 6 — Assert the note is no longer visible in the list
+- assertNotVisible: "Arun"

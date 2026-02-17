@@ -1,0 +1,40 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# Flow: Edit Note
+# App:  com.arunrk.newnotes
+# Description:
+#   Launches the app with existing state, opens the note "Arun", taps Edit,
+#   clears the title field and types a new title, saves the note, and asserts
+#   the updated title is visible in the list.
+#
+# Depends on:  launch_and_create_note.yaml  (note "Arun" must exist)
+# ──────────────────────────────────────────────────────────────────────────────
+
+appId: com.arunrk.newnotes
+
+---
+
+# Step 1 — Launch app keeping existing data intact
+- launchApp:
+    clearState: false
+
+# Step 2 — Tap on the note "Arun" to open it
+- tapOn:
+    text: "Arun"
+
+# Step 3 — Tap the Edit button inside the note detail screen
+- tapOn:
+    text: "Edit"
+
+# Step 4 — Tap on the Title field to focus it
+- tapOn:
+    text: "Title"
+
+# Step 5 — Replace the title with updated text
+- inputText: "Updated Title"
+
+# Step 6 — Tap Save to persist the changes
+- tapOn:
+    text: "Save"
+
+# Step 7 — Assert the updated title is now visible in the notes list
+- assertVisible: "Updated Title"
